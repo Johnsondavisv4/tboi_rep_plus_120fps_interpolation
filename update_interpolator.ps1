@@ -1,17 +1,8 @@
 [CmdletBinding()]
-param(
-    [string]$Executable,
-    [switch]$VerifyOnly
-)
+param()
 
 $ErrorActionPreference = 'Stop'
 $arguments = @('-B', (Join-Path $PSScriptRoot 'tools\update_interpolator.py'))
-if ($Executable) {
-    $arguments += @('--exe', (Resolve-Path -LiteralPath $Executable).Path)
-}
-if ($VerifyOnly) {
-    $arguments += '--verify-only'
-}
 
 $installManagers = @(
     (Join-Path $env:LOCALAPPDATA 'Python\bin\python.exe')
@@ -20,6 +11,19 @@ $installManagers = @(
 foreach ($installManager in $installManagers) {
     if (Test-Path -LiteralPath $installManager -PathType Leaf) {
         & $installManager @arguments
+        exit $LASTEXITCODE
+    }
+}
+
+$programsPython = Join-Path $env:LOCALAPPDATA 'Programs\Python'
+if (Test-Path -LiteralPath $programsPython -PathType Container) {
+    $installed = Get-ChildItem -LiteralPath $programsPython -Directory -Filter 'Python*' -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending |
+        ForEach-Object { Join-Path $_.FullName 'python.exe' } |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        Select-Object -First 1
+    if ($installed) {
+        & $installed @arguments
         exit $LASTEXITCODE
     }
 }
@@ -36,4 +40,4 @@ if ($python) {
     exit $LASTEXITCODE
 }
 
-throw 'Se necesita Python 3.9 o posterior para ejecutar el buscador.'
+throw 'Se necesita Python 3.9 o posterior para ejecutar el compilador.'

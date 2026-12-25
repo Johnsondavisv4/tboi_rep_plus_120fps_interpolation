@@ -44,19 +44,15 @@ Each build produces `build/<game-version>/Release/dinput8.dll`. Keep the DLLs in
 
 [memory-addresses.json](memory-addresses.json) lists the RVAs and structure offsets for the fixed profiles.
 
-## Build for a Steam update
+## Build for the latest profile
 
-After Steam updates Repentance+, run this from the repository in PowerShell.
+After updating `tools/latest/GeneratedGameVersion.h` for a new Repentance+ build, run this from the repository in PowerShell.
 
 ```powershell
 .\update_interpolator.ps1
 ```
 
-The script uses Python 3.9 or later, CMake and Visual Studio 2022 with the C++ workload. It reads the exact Steam game version and verifies its addresses. It compiles from a generated profile and saves that profile to `tools/latest/GeneratedGameVersion.h` after a successful build. The profile records the game version and executable SHA-256.
-
-Find `dinput8.dll` under `build/<release-version>/Release/`, for example `build/1.9.7.20/Release/`. The default `interpol.ini` is in the repository root. The scanner uses 1.9.7.16.J450 as its reference for Steam updates.
-
-Use `-Executable` to select a specific copy of `isaac-ng.exe`. Use `-VerifyOnly` to inspect the generated profile in `build/validation/`. The validation directory also holds reports for failed builds.
+The script uses Python 3.9 or later, CMake and Visual Studio 2022 with the C++ workload. It reads the `// Release version <version>` header from `tools/latest/GeneratedGameVersion.h`, compiles `dinput8.dll` with `GAME_PROFILE_DIR=tools/latest`, and writes it to `build/<release-version>/Release/dinput8.dll` (for example `build/1.9.7.21/Release/`). The default `interpol.ini` is in the repository root.
 
 ---
 
