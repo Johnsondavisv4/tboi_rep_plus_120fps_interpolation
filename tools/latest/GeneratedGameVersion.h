@@ -1,7 +1,7 @@
 #pragma once
-// Game version 1.9.7.21.J522
-// Release version 1.9.7.21
-// Executable SHA-256 cf5d7c4c5b34ec97ed3ab590c6965ac78533f098899a3818d0121476b1645068
+// Game version 1.9.7.22.J527
+// Release version 1.9.7.22
+// Executable SHA-256 b45abb39fe9a48eaeb975bc85f44c578c623ed0d555365cf76e4237254e6387e
 
 #include <array>
 #include <cstdint>
@@ -9,34 +9,34 @@
 #define GAME_HAS_FAMILIAR_CHARGE_BARS
 
 namespace GameVersion {
-inline constexpr uint32_t ExecutableTimestamp = 0x6B2C6AB9;
+inline constexpr uint32_t ExecutableTimestamp = 0x6B2E00D5;
 inline constexpr uint32_t ExecutableImageSize = 0x95E000;
 inline constexpr uint32_t ExecutableChecksum = 0x0;
 inline constexpr int MainMenuManagerState = 1;
 inline constexpr int CharacterPaperLayerId = 3;
 inline constexpr uint8_t VSyncRefreshCheckOffset = 0x17;
-inline constexpr uintptr_t MainLoopRva = 0x54CEC1;
-inline constexpr uintptr_t FrameLimiterRva = 0x54CFDD;
-inline constexpr uintptr_t UpdateCallRva = 0x5CA832;
-inline constexpr uintptr_t UpdateRva = 0x571A20;
-inline constexpr uintptr_t RenderCallRva = 0x54CF81;
-inline constexpr uintptr_t RenderRva = 0x5723D0;
-inline constexpr uintptr_t SetVSyncRva = 0x5415D0;
-inline constexpr uintptr_t VSyncRefreshCheckRva = 0x541685;
-inline constexpr uintptr_t MenuRenderRva = 0x5A9290;
-inline constexpr uintptr_t OptionsRenderRva = 0x5D26B0;
-inline constexpr uintptr_t PlayerChargeBarsRenderRva = 0x36CBE0;
-inline constexpr uintptr_t PlayerBodyRenderRva = 0x399F20;
-inline constexpr uintptr_t PlayerIsHoldingItemRva = 0x3CE000;
+inline constexpr uintptr_t MainLoopRva = 0x54D0A1;
+inline constexpr uintptr_t FrameLimiterRva = 0x54D1BD;
+inline constexpr uintptr_t UpdateCallRva = 0x5CAA22;
+inline constexpr uintptr_t UpdateRva = 0x571BF0;
+inline constexpr uintptr_t RenderCallRva = 0x54D161;
+inline constexpr uintptr_t RenderRva = 0x5725A0;
+inline constexpr uintptr_t SetVSyncRva = 0x5417A0;
+inline constexpr uintptr_t VSyncRefreshCheckRva = 0x541855;
+inline constexpr uintptr_t MenuRenderRva = 0x5A9490;
+inline constexpr uintptr_t OptionsRenderRva = 0x5D28A0;
+inline constexpr uintptr_t PlayerChargeBarsRenderRva = 0x36CC60;
+inline constexpr uintptr_t PlayerBodyRenderRva = 0x39A000;
+inline constexpr uintptr_t PlayerIsHoldingItemRva = 0x3CE0D0;
 inline constexpr uintptr_t FamiliarChargeBarRenderRva = 0x23D980;
-inline constexpr uintptr_t CharacterWheelRenderRva = 0x5688B0;
-inline constexpr uintptr_t StatsRenderRva = 0x60CD90;
+inline constexpr uintptr_t CharacterWheelRenderRva = 0x568A90;
+inline constexpr uintptr_t StatsRenderRva = 0x60CF80;
 inline constexpr uintptr_t RenderFrameRva = 0xA400;
 inline constexpr uintptr_t AnimationStateRenderRva = 0xB330;
-inline constexpr uintptr_t ManagerRva = 0x8A4294;
-inline constexpr uintptr_t GameRva = 0x8A36F8;
-inline constexpr uintptr_t MenuManagerRva = 0x8A4AA8;
-inline constexpr uintptr_t SwapIntervalFlagRva = 0x8A8A54;
+inline constexpr uintptr_t ManagerRva = 0x8A41DC;
+inline constexpr uintptr_t GameRva = 0x8A3638;
+inline constexpr uintptr_t MenuManagerRva = 0x8A49E8;
+inline constexpr uintptr_t SwapIntervalFlagRva = 0x8A8994;
 inline constexpr uintptr_t FrameCountOffset = 0x4AE94;
 inline constexpr uintptr_t ManagerStateOffset = 0x8;
 inline constexpr uintptr_t NativeInterpolationOffset = 0x2A698;
