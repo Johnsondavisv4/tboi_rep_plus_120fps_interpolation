@@ -470,7 +470,7 @@ static void RenderInterpolatedFrame(AnimationLayer* thisPtr, const Vector& posit
         while (unk > 0 && renderFrame < frames[unk].startFrame) {
             const auto& previous = frames[unk - 1];
             const auto& current = frames[unk];
-            if (!CanInterpolate(previous, current, isSecretsPanel) || !SamePosition(previous.crop, current.crop)) {
+            if (!CanInterpolate(previous, current, isSecretsPanel)) {
                 renderFrame = static_cast<float>(current.startFrame);
                 break;
             }
